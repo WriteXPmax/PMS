@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pms.mapper.TeamMapper">
+
+    <resultMap id="BaseResultMap" type="com.pms.pojo.Team">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="name" column="name" jdbcType="VARCHAR"/>
+            <result property="description" column="description" jdbcType="VARCHAR"/>
+            <result property="maxNum" column="max_num" jdbcType="INTEGER"/>
+            <result property="expireTime" column="expire_time" jdbcType="TIMESTAMP"/>
+            <result property="userId" column="user_id" jdbcType="BIGINT"/>
+            <result property="status" column="status" jdbcType="INTEGER"/>
+            <result property="password" column="password" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="isDelete" column="is_delete" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,name,description,
+        max_num,expire_time,user_id,
+        status,password,create_time,
+        update_time,is_delete
+    </sql>
+
+    <select id="maxId" resultType="java.lang.Long">
+        SELECT MAX(id)
+        FROM team;
+    </select>
+    <select id="getMaxNum" resultType="java.lang.Integer">
+        SELECT id
+        FROM team
+        WHERE id = ${teamId};
+    </select>
+    <update id="deleteLogin"  parameterType="java.lang.Long">
+        UPDATE team
+        SET is_delete = 1
+        WHERE id = #{id}
+        AND is_delete = 0;
+    </update>
+</mapper>

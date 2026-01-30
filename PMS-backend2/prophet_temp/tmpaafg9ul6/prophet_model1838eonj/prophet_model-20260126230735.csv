@@ -1,0 +1,30 @@
+# stan_version_major = 2
+# stan_version_minor = 37
+# stan_version_patch = 0
+# model = prophet_model
+# start_datetime = 2026-01-26 15:07:35 UTC
+# method = optimize
+#   optimize
+#     algorithm = newton
+#       newton
+#     jacobian = false (Default)
+#     iter = 10000
+#     save_iterations = false (Default)
+# id = 1 (Default)
+# data
+#   file = D:\PP\PMS-backend2\prophet_temp\tmpaafg9ul6\v12nwpq0.json
+# init = D:\PP\PMS-backend2\prophet_temp\tmpaafg9ul6\_evfrkip.json
+# random
+#   seed = 28861
+# output
+#   file = D:\PP\PMS-backend2\prophet_temp\tmpaafg9ul6\prophet_model1838eonj\prophet_model-20260126230735.csv
+#   diagnostic_file =  (Default)
+#   refresh = 100 (Default)
+#   sig_figs = 8 (Default)
+#   profile_file = profile.csv (Default)
+#   save_cmdstan_config = false (Default)
+# num_threads = 1 (Default)
+# stanc_version = stanc3 v2.37.0
+# stancflags = --filename-in-msg=prophet.stan
+lp__,k,m,delta.1,delta.2,delta.3,delta.4,delta.5,delta.6,delta.7,delta.8,delta.9,delta.10,delta.11,delta.12,delta.13,delta.14,delta.15,delta.16,delta.17,delta.18,delta.19,delta.20,delta.21,delta.22,delta.23,delta.24,delta.25,sigma_obs,beta.1,beta.2,beta.3,beta.4,beta.5,beta.6,trend.1,trend.2,trend.3,trend.4,trend.5,trend.6,trend.7,trend.8,trend.9,trend.10,trend.11,trend.12,trend.13,trend.14,trend.15,trend.16,trend.17,trend.18,trend.19,trend.20,trend.21,trend.22,trend.23,trend.24,trend.25,trend.26,trend.27,trend.28,trend.29,trend.30,trend.31,trend.32,trend.33,trend.34,trend.35,trend.36,trend.37,trend.38,trend.39,trend.40,trend.41,trend.42,trend.43,trend.44,trend.45,trend.46,trend.47,trend.48,trend.49,trend.50,trend.51,trend.52,trend.53,trend.54,trend.55,trend.56,trend.57,trend.58,trend.59,trend.60,trend.61,trend.62,trend.63,trend.64,trend.65,trend.66,trend.67,trend.68,trend.69,trend.70,trend.71,trend.72,trend.73,trend.74,trend.75,trend.76,trend.77,trend.78,trend.79,trend.80,trend.81,trend.82,trend.83,trend.84,trend.85,trend.86,trend.87,trend.88,trend.89,trend.90,trend.91,trend.92,trend.93
+97.037185,-0.19536213,0.53195664,-3.8006681e-11,8.9933304e-11,8.2253261e-11,-6.9053593e-12,2.4750452e-11,-9.2824583e-12,9.2580363e-11,-3.9865622e-11,-5.1094738e-11,-1.7723653e-11,2.107764e-11,8.2879032e-11,4.5235483e-11,4.6705673e-10,9.4183733e-11,9.559811e-11,7.1978645e-11,1.123917e-10,-3.1898305e-11,-1.1193614e-12,2.0077934e-11,-3.1798073e-11,1.0919028e-10,3.6605847e-11,1.5228517e-11,0.21319989,0.087750546,0.030079744,-0.058788499,-0.051586823,-0.082238714,0.067682817,0.53195664,0.52983314,0.52770964,0.52558614,0.52346263,0.52133913,0.51921563,0.51709213,0.51496863,0.51284513,0.51072163,0.50859812,0.50647462,0.50435112,0.50222762,0.50010412,0.49798062,0.49585712,0.49373361,0.49161011,0.48948661,0.48736311,0.48523961,0.48311611,0.48099261,0.4788691,0.4767456,0.4746221,0.4724986,0.4703751,0.4682516,0.4661281,0.46400459,0.46188109,0.45975759,0.45763409,0.45551059,0.45338709,0.45126358,0.44914008,0.44701658,0.44489308,0.44276958,0.44064608,0.43852258,0.43639907,0.43427557,0.43215207,0.43002857,0.42790507,0.42578157,0.42365807,0.42153456,0.41941106,0.41728756,0.41516406,0.41304056,0.41091706,0.40879356,0.40667005,0.40454655,0.40242305,0.40029955,0.39817605,0.39605255,0.39392905,0.39180554,0.38968204,0.38755854,0.38543504,0.38331154,0.38118804,0.37906454,0.37694103,0.37481753,0.37269403,0.37057053,0.36844703,0.36632353,0.36420003,0.36207652,0.35995302,0.35782952,0.35570602,0.35358252,0.35145902,0.34933552,0.34721201,0.34508851,0.34296501,0.34084151,0.33871801,0.33659451

@@ -1,0 +1,95 @@
+#删除旧库（安全方式）
+DROP DATABASE IF EXISTS pms;
+
+#创建伙伴匹配系统的数据库
+CREATE DATABASE pms;
+USE pms;
+
+#创建标签表
+CREATE TABLE tag(
+	id BIGINT AUTO_INCREMENT COMMENT 'id' PRIMARY KEY,
+	tag_name VARCHAR(256) NULL COMMENT '标签名称',
+	type_id BIGINT COMMENT '种类id',
+	create_time DATETIME DEFAULT CURRENT_TIMESTAMP NULL COMMENT '创建时间',
+	update_time DATETIME DEFAULT CURRENT_TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP,
+	is_delete TINYINT DEFAULT 0 NOT NULL COMMENT '是否删除'
+) COMMENT '标签';
+
+#创建种类表
+CREATE TABLE type(
+	id BIGINT AUTO_INCREMENT COMMENT 'id' PRIMARY KEY,
+	type_name VARCHAR(256) NULL COMMENT '种类名称',
+	is_delete TINYINT DEFAULT 0 NOT NULL COMMENT '是否删除'
+) COMMENT '种类';
+
+#创建用户表
+CREATE TABLE user(
+	id BIGINT AUTO_INCREMENT COMMENT 'id' PRIMARY KEY,
+	username VARCHAR(256) NULL COMMENT '用户昵称',
+	user_account VARCHAR(256) NULL COMMENT '账号',
+	avatar_url VARCHAR(1024) NOT NULL COMMENT '用户头像', 
+	gender TINYINT NULL COMMENT '性别',
+	user_password VARCHAR(512) NOT NULL COMMENT '密码',
+	phone VARCHAR(128) NULL COMMENT '电话',
+	email VARCHAR(512) NULL COMMENT '邮箱',
+    user_status INT DEFAULT 0 NOT NULL COMMENT '状态 0 - 正常',
+	create_time DATETIME DEFAULT CURRENT_TIMESTAMP NULL COMMENT '创建时间',
+	update_time DATETIME DEFAULT CURRENT_TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP,
+	is_delete TINYINT DEFAULT 0 NOT NULL COMMENT '是否删除',
+	user_role INT DEFAULT 0 NOT NULL COMMENT '用户角色 0 - 普通用户 1 - 管理员',
+    tags varchar(1024) NULL COMMENT '标签列表'
+) COMMENT '用户';
+
+#创建好友表
+CREATE TABLE friend(
+	id BIGINT AUTO_INCREMENT COMMENT 'id' PRIMARY KEY,
+	user_id BIGINT COMMENT '用户id',
+	friend_id BIGINT COMMENT '好友id',
+	friend_status INT NOT NULL DEFAULT 0 COMMENT '好友关系状态：0-待确认（申请中），1-已通过（正常好友），2-已拒绝',
+	apply_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '好友申请时间',
+	confirm_time DATETIME DEFAULT NULL COMMENT '好友通过确认时间',
+	update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '记录更新时间',
+	is_delete TINYINT DEFAULT 0 not null COMMENT '是否删除'
+) COMMENT '好友';
+
+#创建队伍表
+CREATE TABLE team(
+    id BIGINT AUTO_INCREMENT COMMENT 'id' PRIMARY KEY,
+    name VARCHAR(256) NOT NULL COMMENT '队伍名称',
+    description VARCHAR(1024) NULL COMMENT '描述',
+    max_num INT DEFAULT 1 NOT NULL COMMENT '最大人数',
+    expire_time DATETIME NOT NULL COMMENT '过期时间',
+    user_id BIGINT  NOT NULL COMMENT '用户id（队长 id）',
+    status INT DEFAULT 0 NOT NULL COMMENT '0 - 公开无加密，1 - 私有，2 - 公开加密,
+    password VARCHAR(512) COMMENT '密码',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP NULL COMMENT '创建时间',
+    update_time  DATETIME DEFAULT CURRENT_TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP,
+    is_delete TINYINT DEFAULT 0 not null COMMENT '是否删除',
+	tags varchar(1024) NULL COMMENT '标签列表'
+) COMMENT '队伍';
+
+#用户队伍关系
+CREATE TABLE user_team(
+    id BIGINT AUTO_INCREMENT COMMENT 'id' PRIMARY KEY,
+    user_id BIGINT COMMENT '用户id',
+    team_id BIGINT COMMENT '队伍id',
+	status TINYINT NOT NULL DEFAULT 0 COMMENT '加入队伍状态：0-邀请未确认，1-已通过，2-已拒绝，,
+    join_time DATETIME NULL COMMENT '加入时间',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP NULL COMMENT '创建时间',
+    update_time  DATETIME DEFAULT CURRENT_TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP,
+    is_delete TINYINT DEFAULT 0 not null COMMENT '是否删除'
+) COMMENT '用户队伍关系';
+
+#聊天消息表
+CREATE TABLE chat_message (
+    id BIGINT AUTO_INCREMENT COMMENT 'id' PRIMARY KEY,
+    team_id BIGINT NOT NULL COMMENT '关联队伍ID）',
+    user_id BIGINT NOT NULL COMMENT '发送人用户ID',
+    msg_content TEXT NULL COMMENT '消息内容',
+    send_time DATETIME NOT NULL COMMENT '消息发送时间',
+    is_delete TINYINT DEFAULT 0 NOT NULL COMMENT '是否删除'
+) COMMENT '聊天消息表';
+
+CREATE UNIQUE INDEX unioue_tag_name ON tag(tag_name);
+
+

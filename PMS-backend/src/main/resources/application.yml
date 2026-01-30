@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: pms-center
+  profiles:
+    active: dev
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/pms
+    username: root
+    password: 2861675WYLwyl.
+  session:
+    timeout: 86400
+    store-type: redis
+  redis:
+    port: 6379
+    host: localhost
+    database: 0
+    timeout: 3000ms # 连接超时时间
+    lettuce:
+        pool:
+          max-active: 10 # 最大连接数
+          max-idle: 5    # 最大空闲连接数
+          min-idle: 2    # 最小空闲连接数
+  servlet:
+    multipart:
+      max-file-size: 10MB     # 单个头像文件最大5MB
+      max-request-size: 10MB  # 请求总大小限制
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: is_delete
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+server:
+  port: 8080
+  servlet:
+    context-path: /pms
+    session:
+      cookie:
+        domain: localhost
+
+
+upload:
+  avatar-path: D:/DD/PMS/partner-matching/avatar/  # 头像存储的本地绝对路径（必须存在/代码自动创建）
+  access-path: /avatar/**                   # 前端访问头像的URL前缀（如：/avatar/xxx.png）
+  static-path: file:///${upload.avatar-path} # 本地路径协议前缀（必须是file:///，3个斜杠）
+
+#python端路径
+flask:
+  api:
+    root-url: http://localhost:5000/pms/

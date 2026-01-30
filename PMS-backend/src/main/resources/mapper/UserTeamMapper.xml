@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pms.mapper.UserTeamMapper">
+
+    <resultMap id="BaseResultMap" type="com.pms.pojo.UserTeam">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="userId" column="user_id" jdbcType="BIGINT"/>
+            <result property="teamId" column="team_id" jdbcType="BIGINT"/>
+            <result property="joinTime" column="join_time" jdbcType="TIMESTAMP"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="isDelete" column="is_delete" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,team_id,
+        join_time,create_time,update_time,
+        is_delete
+    </sql>
+
+    <select id="getTeamTotalUserCount" resultType="com.pms.pojo.vo.TeamCount">
+        SELECT team_id,COUNT(DISTINCT user_id) AS total_user_count
+        FROM user_team
+        WHERE is_delete = 0
+        AND status = 1
+        GROUP BY team_id;
+    </select>
+
+    <select id="getTeamJoinIds" resultType="java.lang.Long">
+        SELECT team_id
+        FROM user_team
+        WHERE is_delete = 0
+        AND status = 1
+        AND user_id = ${userId};
+    </select>
+    <select id="getTeamInviteIds" resultType="java.lang.Long">
+        SELECT team_id
+        FROM user_team
+        WHERE is_delete = 0
+          AND status = 0
+          AND user_id = ${userId};
+    </select>
+    <select id="getIdsByTeam" resultType="java.lang.Long">
+        SELECT user_id
+        FROM user_team
+        WHERE team_id = ${teamId};
+    </select>
+
+    <update id="deleteLogin"  parameterType="java.lang.Long">
+        UPDATE user_team
+        SET is_delete = 1,status = 2
+        WHERE id = #{id}
+        AND is_delete = 0;
+    </update>
+
+    <update id="deleteLoginByTeamId" parameterType="java.lang.Long">
+        UPDATE user_team
+        SET is_delete = 1,status = 2
+        WHERE team_id = #{teamId}
+          AND is_delete = 0;
+    </update>
+</mapper>

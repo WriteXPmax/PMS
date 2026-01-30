@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pms.mapper.ChatMessageMapper">
+
+    <resultMap id="BaseResultMap" type="com.pms.pojo.ChatMessage">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="teamId" column="team_id" jdbcType="BIGINT"/>
+            <result property="userId" column="user_id" jdbcType="BIGINT"/>
+            <result property="msgContent" column="msg_content" jdbcType="VARCHAR"/>
+            <result property="sendTime" column="send_time" jdbcType="TIMESTAMP"/>
+            <result property="isDelete" column="is_delete" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,team_id,user_id,
+        msg_content,send_time,is_delete
+    </sql>
+
+    <select id="selectChatMessages" resultType="com.pms.pojo.vo.ChatMessageVO">
+        SELECT
+            c.id,
+            c.team_id,
+            t.name as team_name,
+            c.user_id,
+            u.username as user_name,
+            c.msg_content,
+            c.send_time
+        FROM chat_message c
+                 JOIN team t ON c.team_id = t.id
+                 JOIN user u ON c.user_id = u.id
+        WHERE c.is_delete = 0
+        ORDER BY c.send_time DESC
+    </select>
+
+    <select id="selectUserChatMessages" resultType="com.pms.pojo.vo.ChatMessageWithUser">
+        SELECT
+            c.id,
+            c.user_id,
+            u.username as user_name,
+            c.msg_content,
+            c.send_time
+        FROM chat_message c
+                 JOIN user u ON c.user_id = u.id
+        WHERE c.is_delete = 0
+        ORDER BY c.send_time DESC
+    </select>
+
+    <select id="selectChatMessagesWithTags" resultType="com.pms.pojo.vo.ChatMessageWithTagsVO">
+        SELECT
+            c.id,
+            c.team_id,
+            t.name as team_name,
+            t.tags as team_tags,
+            c.user_id,
+            u.username as user_name,
+            u.tags as user_tags,
+            c.msg_content,
+            c.send_time
+        FROM chat_message c
+                 JOIN team t ON c.team_id = t.id
+                 JOIN user u ON c.user_id = u.id
+        WHERE c.is_delete = 0
+        ORDER BY c.send_time DESC
+    </select>
+</mapper>

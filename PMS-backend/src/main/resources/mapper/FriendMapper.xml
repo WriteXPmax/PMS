@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pms.mapper.FriendMapper">
+
+    <resultMap id="BaseResultMap" type="com.pms.pojo.Friend">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="userId" column="user_id" jdbcType="BIGINT"/>
+            <result property="friendId" column="friend_id_id" jdbcType="BIGINT"/>
+            <result property="friendStatus" column="friend_status" jdbcType="TINYINT"/>
+            <result property="applyTime" column="apply_time" jdbcType="TIMESTAMP"/>
+            <result property="confirmTime" column="confirm_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="isDelete" column="is_delete" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,friend_id_id,
+        friend_status,apply_time,confirm_time,
+        update_time,is_delete
+    </sql>
+
+    <select id="getId" resultType="java.lang.Long">
+        SELECT id
+        FROM friend
+        WHERE friend_id = #{friendId}
+        AND user_id = #{userId}
+        AND is_delete = 0;
+    </select>
+
+    <select id="getFriendIds" resultType="java.lang.Long">
+        SELECT friend_id
+        FROM friend
+        WHERE user_id = #{userId}
+        AND friend_status = 1
+        AND is_delete = 0;
+    </select>
+    <select id="getInviteFriendIds" resultType="java.lang.Long">
+        SELECT user_id
+        FROM friend
+        WHERE friend_id = #{userId}
+          AND friend_status = 0
+          AND is_delete = 0;
+    </select>
+</mapper>
